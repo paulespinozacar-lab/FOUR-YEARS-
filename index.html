@@ -80,6 +80,61 @@
       color: var(--rose-bright);
     }
 
+    /* BARRA DE MÚSICA SUAVE */
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--wine-soft);
+      border: 1.5px solid #8a244e;
+      border-radius: 15px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .music-track {
+      font-weight: 800;
+      color: var(--rose-pale);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-sub {
+      font-size: 0.72rem;
+      color: var(--rose-bright);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-music {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      background: var(--rose);
+      color: #12080d;
+      font-weight: 900;
+    }
+
+    .vol-slider {
+      width: 62px;
+      accent-color: var(--rose);
+      cursor: pointer;
+    }
+
     /* PEQUEÑA CIUDAD / CALLE DE RECUERDOS */
     .city-strip {
       background: linear-gradient(180deg, #3c1025 0%, #1d0913 100%);
@@ -350,6 +405,9 @@
   </style>
 </head>
 <body>
+  <!-- Cambia "cancion.mp3" por el nombre exacto de tu archivo de audio en la carpeta -->
+  <audio id="bg-music" src="cancion.mp3" loop preload="auto"></audio>
+
   <div class="city-shell">
     <div class="top-header">
       <div class="player-tag">
@@ -357,6 +415,26 @@
         <span>Arelis</span>
       </div>
       <span class="step-badge" id="step-counter">1 / 7</span>
+    </div>
+
+    <div class="music-bar">
+      <div class="music-info">
+        <span class="music-track">Die With a Smile · Bruno Mars & Lady Gaga</span>
+        <span class="music-sub" id="music-status">Tono bajo · Toca reproducir</span>
+      </div>
+      <div class="music-controls">
+        <button class="btn-music" id="btn-music" onclick="toggleMusic()">▶ Música</button>
+        <input
+          type="range"
+          class="vol-slider"
+          min="0"
+          max="0.5"
+          step="0.02"
+          value="0.18"
+          title="Volumen suave"
+          oninput="changeVolume(this.value)"
+        />
+      </div>
     </div>
 
     <div class="city-strip">
@@ -414,7 +492,6 @@
   </div>
 
   <script>
-    // Descripciones humanas entre ~50 y 100 palabras cada una
     const RECUERDOS = [
       {
         pin: "2022",
@@ -487,6 +564,30 @@
         ticket: "Ticket válido por: nuestra cita especial de aniversario cuando ambos podamos coordinar."
       }
     ];
+
+    const audioEl = document.getElementById("bg-music");
+    audioEl.volume = 0.18;
+
+    function toggleMusic() {
+      const btn = document.getElementById("btn-music");
+      const status = document.getElementById("music-status");
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          btn.textContent = "❚❚ Pausar";
+          status.textContent = "Sonando suave de fondo";
+        }).catch(() => {
+          status.textContent = "Revisa el archivo de audio";
+        });
+      } else {
+        audioEl.pause();
+        btn.textContent = "▶ Música";
+        status.textContent = "Pausada";
+      }
+    }
+
+    function changeVolume(val) {
+      audioEl.volume = parseFloat(val);
+    }
 
     let idx = 0;
     let unlocked = 0;
