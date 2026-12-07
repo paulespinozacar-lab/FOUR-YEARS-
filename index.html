@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arelis · 4 Años Juntos ❤️🩷</title>
+  <style>
+    :root {
+      --bg-dark: #12080d;
+      --card-dark: #1d0c15;
+      --wine: #5c132e;
+      --wine-soft: #3b0c1e;
+      --rose: #ff5d93;
+      --rose-bright: #ff8fb3;
+      --rose-pale: #ffd6e5;
+      --text: #fff5f8;
+      --border: #9e2a58;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #461026 0%, var(--bg-dark) 78%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .city-shell {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #270e1b 0%, var(--card-dark) 100%);
+      border: 3px solid var(--border);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #14070e;
+      border: 1px solid rgba(255, 143, 179, 0.3);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+
+    .player-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--rose-pale);
+    }
+
+    .player-dot {
+      background: var(--rose);
+      color: #12080d;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .step-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--rose-bright);
+    }
+
+    /* PEQUEÑA CIUDAD / CALLE DE RECUERDOS */
+    .city-strip {
+      background: linear-gradient(180deg, #3c1025 0%, #1d0913 100%);
+      border: 2px solid #7d2046;
+      border-radius: 20px;
+      padding: 12px;
+    }
+
+    .city-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rose-bright);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .street {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 4px;
+      padding-top: 18px;
+      overflow-x: auto;
+    }
+
+    .block {
+      min-width: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .block.visited,
+    .block.here {
+      opacity: 1;
+    }
+
+    .block.here {
+      transform: translateY(-2px);
+    }
+
+    .arelis-sprite {
+      position: absolute;
+      top: -22px;
+      background: var(--rose);
+      color: #12080d;
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(255, 93, 147, 0.8);
+      animation: floatPin 1.2s infinite ease-in-out;
+    }
+
+    @keyframes floatPin {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .building {
+      width: 38px;
+      height: 36px;
+      border-radius: 10px 10px 4px 4px;
+      background: var(--wine-soft);
+      border: 2px solid #8a244e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--rose-pale);
+    }
+
+    .block.visited .building {
+      background: #571430;
+      border-color: var(--rose-bright);
+    }
+
+    .block.here .building {
+      background: linear-gradient(180deg, var(--rose), #9e1b4b);
+      color: #fff;
+      border-color: var(--rose-pale);
+    }
+
+    /* TARJETA DE FOTO */
+    .photo-card {
+      background: #170810;
+      border: 2px solid #88244d;
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .year-chip {
+      display: inline-block;
+      background: rgba(255, 93, 147, 0.2);
+      border: 1px solid var(--rose-bright);
+      color: var(--rose-pale);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .photo-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .frame {
+      background: var(--rose-pale);
+      padding: 7px;
+      border-radius: 15px;
+      margin-bottom: 12px;
+    }
+
+    .frame img {
+      width: 100%;
+      max-height: 245px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #380e20;
+    }
+
+    .human-desc {
+      background: var(--wine-soft);
+      border-left: 4px solid var(--rose);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* PARADA DE FRASE CORTA Y TICKET */
+    .stop-box {
+      display: none;
+      background: linear-gradient(135deg, rgba(255, 93, 147, 0.16), rgba(92, 19, 46, 0.65));
+      border: 1.5px solid var(--rose-bright);
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stop-box.visible {
+      display: block;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .love-phrase {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--rose-pale);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .ticket {
+      background: var(--rose-pale);
+      color: #240713;
+      border: 2px dashed #9e1b4b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .ticket-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #871642;
+      font-weight: 900;
+      margin-bottom: 3px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-stop {
+      background: var(--wine);
+      color: #fff;
+      border: 2px solid var(--rose-bright);
+    }
+
+    .btn-move {
+      background: linear-gradient(135deg, var(--rose), #b31d52);
+      color: #fff;
+      margin-top: 10px;
+      box-shadow: 0 4px 0 #12080d;
+    }
+
+    .btn-move:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* CIERRE DEL RECORRIDO */
+    .closing-panel {
+      display: none;
+      background: #170810;
+      border: 2px solid var(--rose);
+      border-radius: 20px;
+      padding: 16px;
+      line-height: 1.6;
+      font-size: 0.93rem;
+      max-height: 60dvh;
+      overflow-y: auto;
+    }
+
+    .closing-panel.active {
+      display: block;
+    }
+
+    .closing-panel p {
+      margin-bottom: 11px;
+    }
+
+    .closing-panel .final-shout {
+      text-align: center;
+      font-weight: 800;
+      color: var(--rose-pale);
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-bar button {
+      background: var(--wine-soft);
+      color: var(--rose-pale);
+      border: 1.5px solid #8a244e;
+      padding: 10px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="city-shell">
+    <div class="top-header">
+      <div class="player-tag">
+        <span class="player-dot">JUGADORA</span>
+        <span>Arelis</span>
+      </div>
+      <span class="step-badge" id="step-counter">1 / 7</span>
+    </div>
+
+    <div class="city-strip">
+      <div class="city-label">
+        <span>Rincón de nuestros años</span>
+        <span id="current-year-txt">2022</span>
+      </div>
+      <div class="street" id="street-map"></div>
+    </div>
+
+    <div class="photo-card" id="photo-view">
+      <span class="year-chip" id="p-year"></span>
+      <div class="photo-heading" id="p-title"></div>
+
+      <div class="frame">
+        <img id="p-img" src="" alt="Recuerdo de Arelis" />
+      </div>
+
+      <div class="human-desc" id="p-desc"></div>
+
+      <button class="btn-stop" id="btn-stop" onclick="openStop()">
+        Detenerse en la parada
+      </button>
+
+      <div class="stop-box" id="stop-box">
+        <div class="love-phrase" id="stop-phrase"></div>
+        <div class="ticket">
+          <div class="ticket-label">Ticket especial</div>
+          <div id="stop-ticket"></div>
+        </div>
+      </div>
+
+      <button class="btn-move" id="btn-next" disabled onclick="goNext()">
+        Caminar a la siguiente foto
+      </button>
+    </div>
+
+    <div class="closing-panel" id="closing-view">
+      <div class="love-phrase" style="font-size:1.1rem; margin-bottom:12px;">
+        Feliz aniversario, mi amor · Gracias por estos cuatro años
+      </div>
+      <p>Gracias por estos cuatro años a tu lado, mi amor. Sé que no he sido el mejor novio y que hemos tenido altas y bajas; el amor a veces es complicado de entender y difícil de estudiar, pero estoy tratando de ser lo más comprensible posible para que tú no tengas miedo de seguir amándome.</p>
+      <p>Hay ciertas inquietudes entre los dos. Aún no sé si soy lo mejor, pero estoy tratando de madurar en ciertos puntos, de no hundirme yo mismo y de ser lo más pasivo posible para que tú puedas estar tranquila. Ya no quiero ser el mismo de antes ni espantarte; a veces nos cohibimos al hablar, pero no se trata de pelear por ver quién tiene la razón.</p>
+      <p>Sí es verdad que he cometido baches, errores y horrores, y que te he hecho llorar rompiendo mi promesa como hombre. Lo lamento mucho, de verdad. Busco la forma de hacerte entender que quiero que seas el amor de mi vida y estar para siempre —aunque el para siempre no existe, nosotros podemos hacerlo existir—.</p>
+      <p>Podrán existir miles de mujeres, pero yo sé darme mi lugar y decir hasta aquí, porque valoro este amor tan hermoso que me tienes. Si el tiempo sigue y la vida continúa juntos, le agradeceré siempre eternamente a Dios por haberme topado con una mujer tan increíble como tú. Estas palabras no son hechas con inteligencia artificial; salen de mi corazón.</p>
+      <p>Esto que te hice fue con mucho amor, aprecio y cariño, ya que no tengo la fortaleza monetaria para darte algo costoso, pero quise darte algo diferente que pueda gustarte.</p>
+      <p class="final-shout">Te amo mucho, mi amor. Gracias por estos cuatro años. Dios nos dará sabiduría y fortaleza para seguir avanzando.</p>
+      <button class="btn-move" onclick="resetGame()">Volver a recorrer desde el inicio</button>
+    </div>
+
+    <div class="nav-bar">
+      <button onclick="goPrev()">← Foto anterior</button>
+      <button onclick="openClosing()">Ir al cierre</button>
+    </div>
+  </div>
+
+  <script>
+    // Descripciones humanas entre ~50 y 100 palabras cada una
+    const RECUERDOS = [
+      {
+        pin: "2022",
+        anio: "2022 · Primer paso",
+        titulo: "Cuando todo empezaba a tomar forma",
+        foto: "IMG_20230212_160421.jpg",
+        descripcion:
+          "En esta foto apenas estábamos construyendo lo que hoy somos. Recuerdo lo natural que se sentía estar cerca de ti, compartir miradas tranquilas y dejar que el tiempo hiciera su trabajo sin forzar nada. Desde temprano noté que tu presencia tenía algo distinto, una calidez que me hacía querer quedarme a conversar y a conocerte más. Es el retrato de un comienzo sencillo, de esos que uno no olvida porque ahí nació una historia que terminó marcando mis días.",
+        frase: "Feliz aniversario, mi amor",
+        ticket: "Ticket válido por: una salida tranquila a conversar sin prisas y elegir nuestro plan favorito."
+      },
+      {
+        pin: "22-23",
+        anio: "2022 – 2023 · Cercanía",
+        titulo: "Risas que nos fueron acercando",
+        foto: "IMG_20230312_171524.jpg",
+        descripcion:
+          "Aquí ya había confianza, bromas entre los dos y esa sensación de que podíamos ser nosotros mismos sin máscaras. A veces uno cree que los grandes momentos se planean con anticipación, pero esta imagen me recuerda que lo más valioso estaba en lo cotidiano: un gesto, un beso rápido y la alegría de vernos. Fue una etapa donde empezamos a entender mejor nuestros silencios y nuestras ganas de seguir compartiendo.",
+        frase: "Te amo mucho",
+        ticket: "Ticket válido por: tu dulce o antojo favorito preparado o invitado con mucho cariño."
+      },
+      {
+        pin: "23-24",
+        anio: "2023 – 2024 · Noches juntos",
+        titulo: "Salir a caminar y abrigarnos del frío",
+        foto: "IMG_20240323_210012.jpg",
+        descripcion:
+          "Esta foto guarda el recuerdo de salir juntos de noche, con gorros y ganas de distraernos de la rutina. Me gusta ver cómo disfrutábamos la calle, las luces y el simple hecho de estar acompañados. Aunque a veces la vida se ponga pesada o haya cansancio encima, caminar a tu lado en esos momentos siempre me dio un respiro. Representa ese compañerismo de salir, reírnos y hacer que cualquier rato fuera especial.",
+        frase: "Muchas gracias",
+        ticket: "Ticket válido por: una noche de película o serie juntos con snacks sin que nadie nos apure."
+      },
+      {
+        pin: "23-24b",
+        anio: "2023 – 2024 · Metas",
+        titulo: "Celebrar lo que vas logrando",
+        foto: "Screenshot_2023-10-21-18-17-51-063_com.whatsapp.jpg",
+        descripcion:
+          "Ver esta imagen me trae orgullo y alegría por todo el esfuerzo que implica avanzar y cumplir etapas importantes. Estar presente en momentos significativos de crecimiento nos recuerda que no solo compartimos ratos buenos, sino también metas y sueños. Acompañarte en lo que vas alcanzando me hace sentir agradecido de verte salir adelante y de poder celebrar contigo cada paso que das.",
+        frase: "Gracias por estos cuatro años",
+        ticket: "Ticket válido por: una palabra de aliento, un abrazo largo y apoyo total en tu próximo proyecto."
+      },
+      {
+        pin: "2024",
+        anio: "2024 · Caminando a la par",
+        titulo: "Un paseo para mirar con calma",
+        foto: "IMG_0172.JPG",
+        descripcion:
+          "En este recuerdo estamos frente a un espacio abierto, con árboles altos y un día de paseo que quedó guardado. Para mí representa ir aprendiendo a caminar juntos, con lo bueno y con lo que toca mejorar. No siempre ha sido fácil entender todo lo que implica amar bien, pero mirar esta foto me recuerda que hemos avanzado y que sigo queriendo cuidar lo que tenemos.",
+        frase: "Te amo mucho",
+        ticket: "Ticket válido por: un paseo al aire libre o una tarde de fotos y charlas de corazón."
+      },
+      {
+        pin: "24-25",
+        anio: "2024 – 2025 · Madurando",
+        titulo: "Aprender a cuidarnos mejor",
+        foto: "WhatsApp Image 2026-12-07 at 13.01.33.jpeg",
+        descripcion:
+          "Esta etapa refleja un momento de seguir avanzando mientras aprendemos a comunicarnos con más calma. Hemos tenido días de dudas, tropiezos y conversaciones difíciles, pero también momentos reales donde elegimos seguir intentándolo. Me gusta mirar esta foto porque muestra que, a pesar de las pruebas, seguimos buscando la manera de estar bien y de crecer como pareja.",
+        frase: "Muchas gracias",
+        ticket: "Ticket válido por: una conversación tranquila y honesta, escuchándonos con paciencia y sin reproches."
+      },
+      {
+        pin: "25-26",
+        anio: "2025 – 2026 · Cuatro años",
+        titulo: "Llegar hasta aquí contigo",
+        foto: "WhatsApp Image 2026-12-07 at 13.01.34.jpg",
+        descripcion:
+          "Llegar a cuatro años no es poca cosa y esta imagen cierra el recorrido mirando hacia lo que somos hoy. Sé que he tenido errores y baches, pero mi cariño por ti es sincero y profundo. Gracias por quedarte, por lo que has dado y por permitirme seguir intentando ser mejor hombre para ti. ¡Feliz aniversario, mi amor!",
+        frase: "Feliz aniversario, mi amor · Gracias por estos cuatro años",
+        ticket: "Ticket válido por: nuestra cita especial de aniversario cuando ambos podamos coordinar."
+      }
+    ];
+
+    let idx = 0;
+    let unlocked = 0;
+    let stopOpened = false;
+
+    function renderStreet() {
+      const street = document.getElementById("street-map");
+      street.innerHTML = "";
+
+      RECUERDOS.forEach((rec, i) => {
+        const block = document.createElement("div");
+        block.className = "block";
+        if (i <= unlocked) block.classList.add("visited");
+        if (i === idx) block.classList.add("here");
+
+        block.innerHTML = `
+          ${i === idx ? `<span class="arelis-sprite">Arelis</span>` : ""}
+          <div class="building">${rec.pin}</div>
+        `;
+
+        if (i <= unlocked) {
+          block.onclick = () => showMemory(i);
+        }
+        street.appendChild(block);
+      });
+
+      document.getElementById("current-year-txt").textContent = RECUERDOS[idx].pin;
+    }
+
+    function showMemory(i) {
+      idx = i;
+      stopOpened = i < unlocked;
+
+      document.getElementById("closing-view").classList.remove("active");
+      document.getElementById("photo-view").style.display = "block";
+
+      const rec = RECUERDOS[i];
+      document.getElementById("step-counter").textContent = `${i + 1} / ${RECUERDOS.length}`;
+      document.getElementById("p-year").textContent = rec.anio;
+      document.getElementById("p-title").textContent = rec.titulo;
+      document.getElementById("p-img").src = rec.foto;
+      document.getElementById("p-desc").textContent = rec.descripcion;
+      document.getElementById("stop-phrase").textContent = rec.frase;
+      document.getElementById("stop-ticket").textContent = rec.ticket;
+
+      const stopBox = document.getElementById("stop-box");
+      stopBox.classList.toggle("visible", stopOpened);
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.disabled = !stopOpened;
+      nextBtn.textContent =
+        i === RECUERDOS.length - 1 ? "Ver mensaje final" : "Caminar a la siguiente foto";
+
+      renderStreet();
+    }
+
+    function openStop() {
+      stopOpened = true;
+      document.getElementById("stop-box").classList.add("visible");
+      document.getElementById("btn-next").disabled = false;
+    }
+
+    function goNext() {
+      if (!stopOpened && idx >= unlocked) return;
+
+      if (idx === RECUERDOS.length - 1) {
+        openClosing();
+        return;
+      }
+
+      if (idx + 1 > unlocked) {
+        unlocked = idx + 1;
+      }
+      showMemory(idx + 1);
+    }
+
+    function goPrev() {
+      if (document.getElementById("closing-view").classList.contains("active")) {
+        showMemory(RECUERDOS.length - 1);
+        return;
+      }
+      if (idx > 0) {
+        showMemory(idx - 1);
+      }
+    }
+
+    function openClosing() {
+      document.getElementById("photo-view").style.display = "none";
+      document.getElementById("closing-view").classList.add("active");
+    }
+
+    function resetGame() {
+      showMemory(0);
+    }
+
+    showMemory(0);
+  </script>
+</body>
+</html>
